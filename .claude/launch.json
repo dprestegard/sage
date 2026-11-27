@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "sage-opus-5-5",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8155", "--directory", "builds/opus-5-5"],
+      "port": 8155
+    }
+  ]
+}

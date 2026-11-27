@@ -1,0 +1,42 @@
+# SAGE: lo-fi radar-scope game (multi-model builds)
+
+This repo holds versioned design plans and several isolated builds of the same game, each made by a different model.
+
+## Layout
+```
+README.md            This file.
+plans/
+  INDEX.md           Every plan version, its status, and what changed. Start here.
+  plan-v1-baseline.md
+  plan-v2-hires-gentle.md   <- current
+builds/
+  _template/         Empty starter. Copy it; don't build in it.
+  <model-name>/      One self-contained build per model.
+```
+
+## Plans
+- The **current** plan is the one marked Current in [plans/INDEX.md](plans/INDEX.md).
+- Plans are frozen. A change means a new file, `plan-v<N+1>-<slug>.md`, plus a new row in the index with a rough delta.
+- Builds started from an older plan keep that plan. Record any later move to a newer one in the build's notes.
+
+## Rules for every build
+- Follow exactly one plan file. Record its version in your `BUILD_NOTES.md`.
+- Work only inside `builds/<model-name>/`. Never read, import from or edit another build folder.
+- No shared code between builds. Each one has its own `index.html` and `src/`.
+- Record departures from the plan, and your machine-trouble design, in `BUILD_NOTES.md`.
+- Plain JavaScript ES modules, no build step.
+- When a build is created or moves to a new plan, add or update its row in the Builds table in `plans/INDEX.md`.
+
+## Starting a new build
+```powershell
+Copy-Item -Recurse builds/_template builds/<model-name>
+```
+Then give the model this prompt (with the current plan file filled in):
+
+> Read `F:\sage\README.md` and `F:\sage\plans\plan-v2-hires-gentle.md`. Build the game in `F:\sage\builds\<model-name>\` only. Fill in `BUILD_NOTES.md` as you go, and add your build to the Builds table in `F:\sage\plans\INDEX.md`.
+
+## Running a build
+ES modules don't load from `file://`, so serve the build folder:
+```powershell
+python -m http.server 8155 --directory builds/<model-name>
+```
