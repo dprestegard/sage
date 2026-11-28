@@ -22,4 +22,5 @@ Each plan is a complete, standalone spec. A builder reads exactly **one** plan f
 | Build | Model | Plan | Notes |
 |---|---|---|---|
 | [opus-5-5](../builds/opus-5-5/) | Claude Opus 5.5 | v1, then revised to v2 | Built from v1. Revision 2 (after the user's play feedback) became the basis for v2. |
+| [sonnet-5-5](../builds/sonnet-5-5/) | Claude Sonnet 5.5 | v3 | Built from v3. The builder interviewed the user first; the answers are in its [build notes](../builds/sonnet-5-5/BUILD_NOTES.md). |
 | [opus-5-5-v3](../builds/opus-5-5-v3/) | Claude Opus 5.5 | v3 | Fresh build from v3, written without reading the older opus-5-5 folder. Machine trouble, upgrade pool and verification are in its [build notes](../builds/opus-5-5-v3/BUILD_NOTES.md). |
