@@ -1,13 +1,18 @@
 // Web Audio synth: square, triangle and noise voices only, like an 8-bit console.
 let ctx = null, master = null, noiseBuf = null, muted = false;
-const VOL = 0.32;
+const VOL = 1.0;    // master level; a limiter after it keeps big moments from clipping
+const BOOST = 3.0;  // per-voice volumes below are written small; this lifts them to a normal level
 
 export function initAudio() {
   if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
   ctx = new AC();
-  master = ctx.createGain(); master.gain.value = muted ? 0 : VOL; master.connect(ctx.destination);
+  const lim = ctx.createDynamicsCompressor();
+  lim.threshold.value = -10; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.15;
+  lim.connect(ctx.destination);
+  master = ctx.createGain(); master.gain.value = muted ? 0 : VOL; master.connect(lim);
+  if (ctx.state === 'suspended') ctx.resume();
   noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
   const d = noiseBuf.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -23,7 +28,7 @@ function tone(type, f0, f1, dur, vol = 0.15, when = 0, attack = 0.004) {
   o.frequency.setValueAtTime(f0, t);
   if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.linearRampToValueAtTime(vol, t + attack);
+  g.gain.linearRampToValueAtTime(vol * BOOST, t + attack);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g).connect(master);
   o.start(t); o.stop(t + dur + 0.05);
@@ -37,7 +42,7 @@ function noise(dur, vol = 0.15, f0 = 2000, f1 = f0, when = 0, type = 'lowpass', 
   if (f1 !== f0) f.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
   const g = ctx.createGain();
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.linearRampToValueAtTime(vol, t + 0.01);
+  g.gain.linearRampToValueAtTime(vol * BOOST, t + 0.01);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   s.connect(f).connect(g).connect(master);
   s.start(t, Math.random()); s.stop(t + dur + 0.05);
