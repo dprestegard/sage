@@ -6,6 +6,18 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8155", "--directory", "builds/opus-5-5"],
       "port": 8155
+    },
+    {
+      "name": "sage-opus-5-5-v3",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8161", "--directory", "builds/opus-5-5-v3"],
+      "port": 8161
+    },
+    {
+      "name": "sage-sonnet-5-5",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8157", "--directory", "builds/sonnet-5-5"],
+      "port": 8157
     }
   ]
 }

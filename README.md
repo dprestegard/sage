@@ -8,7 +8,8 @@ README.md            This file.
 plans/
   INDEX.md           Every plan version, its status, and what changed. Start here.
   plan-v1-baseline.md
-  plan-v2-hires-gentle.md   <- current
+  plan-v2-hires-gentle.md
+  plan-v3-focus-weapons.md  <- current
 builds/
   _template/         Empty starter. Copy it; don't build in it.
   <model-name>/      One self-contained build per model.
@@ -33,7 +34,7 @@ Copy-Item -Recurse builds/_template builds/<model-name>
 ```
 Then give the model this prompt (with the current plan file filled in):
 
-> Read `F:\sage\README.md` and `F:\sage\plans\plan-v2-hires-gentle.md`. Build the game in `F:\sage\builds\<model-name>\` only. Fill in `BUILD_NOTES.md` as you go, and add your build to the Builds table in `F:\sage\plans\INDEX.md`.
+> Read `F:\sage\README.md` and `F:\sage\plans\plan-v3-focus-weapons.md`. Build the game in `F:\sage\builds\<model-name>\` only. Fill in `BUILD_NOTES.md` as you go, and add your build to the Builds table in `F:\sage\plans\INDEX.md`.
 
 ## Running a build
 ES modules don't load from `file://`, so serve the build folder:

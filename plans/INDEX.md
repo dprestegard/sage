@@ -14,10 +14,13 @@ Each plan is a complete, standalone spec. A builder reads exactly **one** plan f
 | Version | File | Date | Based on | Status | Rough delta |
 |---|---|---|---|---|---|
 | v1 | [plan-v1-baseline.md](plan-v1-baseline.md) | 2026-11-26 | (none) | Superseded | Original interview plan: 320x200, browser canvas, radar-scope commander, satire, jam-sized endless mode, mouse light gun, Web Audio, 3 cities lost ends the run. Machine trouble left open. |
-| v2 | [plan-v2-hires-gentle.md](plan-v2-hires-gentle.md) | 2026-11-26 | v1 | **Current** | Resolution 320x200 → 480x300 (fractional fit below 2x). New readability rules: big bright blips; dim sweep, graticule and noise; persistence trails. New difficulty budget: failures ≤ 1 per ~12–15 s at level 1, 60 s levels, ≤ ~15% ramp per level, raids from level 4. Machine trouble is now explicitly the builder's choice, within constraints. |
+| v2 | [plan-v2-hires-gentle.md](plan-v2-hires-gentle.md) | 2026-11-26 | v1 | Superseded | Resolution 320x200 → 480x300 (fractional fit below 2x). New readability rules: big bright blips; dim sweep, graticule and noise; persistence trails. New difficulty budget: failures ≤ 1 per ~12–15 s at level 1, 60 s levels, ≤ ~15% ramp per level, raids from level 4. Machine trouble is now explicitly the builder's choice, within constraints. |
+| v3 | [plan-v3-focus-weapons.md](plan-v3-focus-weapons.md) | 2026-11-27 | v2 | **Current** | From play-testing opus-5-5 rev 2. Launch from a pop-up menu at the blip, track tag beside it, IFF ≤ 0.3 s, keyboard shortcuts, no input lock. F-102 (slow, visual ID, recallable) vs BOMARC (fast, final, only answer to new fast high-altitude bomber from level 3). Ramp cut to ~5–8% per level; ≤ 1 confusion effect at a time in levels 1–2. Machine trouble: fewer, bigger, telegraphed events (≤ 1 per 40–60 s at level 1). Scope-edge alerts and threatened-city markers. Pick-1-of-3 upgrades between levels: 7 required (Nike Hercules nuclear SAM replacing BOMARC, F-106 replacing F-102, DEW Line, IFF Mark X, second repair crew, Duck and Cover, microwave relays) plus ≥ 3 by the builder; every card has vectorscope art traced live. Juice: flashes, shake, newsreel cards, 3 recurring characters, klaxon/phone/tunes, after-action report. |
 
 ## Builds
 
 | Build | Model | Plan | Notes |
 |---|---|---|---|
 | [opus-5-5](../builds/opus-5-5/) | Claude Opus 5.5 | v1, then revised to v2 | Built from v1. Revision 2 (after the user's play feedback) became the basis for v2. |
+| [sonnet-5-5](../builds/sonnet-5-5/) | Claude Sonnet 5.5 | v3 | Built from v3. The builder interviewed the user first; the answers are in its [build notes](../builds/sonnet-5-5/BUILD_NOTES.md). |
+| [opus-5-5-v3](../builds/opus-5-5-v3/) | Claude Opus 5.5 | v3 | Fresh build from v3, written without reading the older opus-5-5 folder. Machine trouble, upgrade pool and verification are in its [build notes](../builds/opus-5-5-v3/BUILD_NOTES.md). |
