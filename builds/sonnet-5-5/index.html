@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SAGE: Sonnet 5.5 build</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+    canvas {
+      position: absolute;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      image-rendering: pixelated;
+      cursor: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- 480x300 internal resolution; main.js sets the on-screen size. -->
+  <canvas id="screen" width="480" height="300"></canvas>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
