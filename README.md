@@ -12,7 +12,7 @@ plans/
   plan-v3-focus-weapons.md  <- current
 builds/
   _template/         Empty starter. Copy it; don't build in it.
-  <model-name>/      One self-contained build per model.
+  <model-name>/      One self-contained build per model (suffixed when a model has several).
 ```
 
 ## Plans
@@ -21,7 +21,7 @@ builds/
 - Builds started from an older plan keep that plan. Record any later move to a newer one in the build's notes.
 
 ## Rules for every build
-- Follow exactly one plan file. Record its version in your `BUILD_NOTES.md`.
+- Follow exactly one plan file. Record its version, and the reasoning effort setting the model ran at, in your `BUILD_NOTES.md`.
 - Work only inside `builds/<model-name>/`. Never read, import from or edit another build folder.
 - No shared code between builds. Each one has its own `index.html` and `src/`.
 - Record departures from the plan, and your machine-trouble design, in `BUILD_NOTES.md`.
