@@ -1,6 +1,7 @@
 # Build notes
 
 - **Model:**
+- **Effort:** (reasoning effort setting: low, medium, high, xhigh or max)
 - **Plan:** (for example v2, `plans/plan-v2-hires-gentle.md`)
 - **Started:**
 - **Finished:**
