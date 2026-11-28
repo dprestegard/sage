@@ -1,6 +1,7 @@
 # Build notes
 
 - **Model:** Claude Sonnet 5.5 (`claude-sonnet-5-5`)
+- **Effort:** high (reasoning effort setting used for this build)
 - **Plan:** v3, `plans/plan-v3-focus-weapons.md`
 - **Started:** 2026-11-27
 - **Finished:** 2026-11-27 (first pass, not yet play-tested by a person)

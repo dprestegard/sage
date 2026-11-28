@@ -1,6 +1,7 @@
 # Build notes
 
 - **Model:** Claude Opus 5.5 (`claude-opus-5-5`)
+- **Effort:** medium (reasoning effort setting used for this build)
 - **Plan:** v1 (`plans/plan-v1-baseline.md`); revision 2 brought it in line with v2 (`plans/plan-v2-hires-gentle.md`), which was written from it
 - **Started:** 2026-11-26
 - **Finished:** 2026-11-26 (first playable, then revision 2 after user feedback)
