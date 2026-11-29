@@ -24,6 +24,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8163", "--directory", "builds/opus-5-5-v3-high"],
       "port": 8163
+    },
+    {
+      "name": "sage-opus-5-5-v5",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["builds/opus-5-5-v5/tools/serve.py", "8165"],
+      "port": 8165
     }
   ]
 }

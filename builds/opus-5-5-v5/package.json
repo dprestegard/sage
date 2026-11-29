@@ -1,0 +1,6 @@
+{
+  "name": "sage-opus-5-5-v5",
+  "private": true,
+  "type": "module",
+  "description": "No build step. This file only tells Node that src/*.js are ES modules, for the headless checks in tools/."
+}

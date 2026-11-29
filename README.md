@@ -10,10 +10,11 @@ plans/
   plan-v1-baseline.md
   plan-v2-hires-gentle.md
   plan-v3-focus-weapons.md
-  plan-v4-analog-pressure.md  <- current
+  plan-v4-analog-pressure.md
+  plan-v5-plain-terms.md  <- current
 builds/
   _template/         Empty starter for plans v1–v3. Copy it; don't build in it.
-  sonnet-5-5/        The plan v3 build that plan v4 builds start from. Copy it; don't edit it.
+  sonnet-5-5/        The plan v3 build that plan v4 and v5 builds start from. Copy it; don't edit it.
   <model-name>/      One self-contained build per model (suffixed when a model has several).
 ```
 
@@ -24,20 +25,20 @@ builds/
 
 ## Rules for every build
 - Follow exactly one plan file. Record its version, and the reasoning effort setting the model ran at, in your `BUILD_NOTES.md`.
-- Work only inside `builds/<model-name>/`. Never read, import from or edit another build folder. **Exception for plan v4:** a v4 build starts as a copy of `builds/sonnet-5-5/` and may read it, but never edits it or reads any other build.
+- Work only inside `builds/<model-name>/`. Never read, import from or edit another build folder. **Exception for plans v4 and v5:** such a build starts as a copy of `builds/sonnet-5-5/` and may read it, but never edits it or reads any other build.
 - No shared code between builds. Each one has its own `index.html` and `src/`.
 - Record departures from the plan, and your machine-trouble design, in `BUILD_NOTES.md`.
 - Plain JavaScript ES modules, no build step.
 - When a build is created or moves to a new plan, add or update its row in the Builds table in `plans/INDEX.md`.
 
 ## Starting a new build
-For plan v4 (current), the build starts from a copy of the sonnet-5-5 build:
+For plan v5 (current), the build starts from a copy of the sonnet-5-5 build:
 ```powershell
-Copy-Item -Recurse builds/sonnet-5-5 builds/<model-name>-v4
+Copy-Item -Recurse builds/sonnet-5-5 builds/<model-name>-v5
 ```
 Then give the model this prompt:
 
-> Read `F:\sage\README.md` and `F:\sage\plans\plan-v4-analog-pressure.md`. Your build is `F:\sage\builds\<model-name>-v4\`, already a copy of `builds\sonnet-5-5`. Work in that folder only. Follow the plan's Starting point section, replace `BUILD_NOTES.md` with your own and fill it in as you go, and add your build to the Builds table in `F:\sage\plans\INDEX.md`.
+> Read `F:\sage\README.md` and `F:\sage\plans\plan-v5-plain-terms.md`. Your build is `F:\sage\builds\<model-name>-v5\`, already a copy of `builds\sonnet-5-5`. Work in that folder only. Follow the plan's Starting point section, replace `BUILD_NOTES.md` with your own and fill it in as you go, and add your build to the Builds table in `F:\sage\plans\INDEX.md`.
 
 For plans v1–v3, copy `builds/_template` instead and use the prompt `Read F:\sage\README.md and F:\sage\plans\<plan file>. Build the game in F:\sage\builds\<model-name>\ only. Fill in BUILD_NOTES.md as you go, and add your build to the Builds table in F:\sage\plans\INDEX.md.`
 
