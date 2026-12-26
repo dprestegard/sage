@@ -26,6 +26,12 @@
       "port": 8163
     },
     {
+      "name": "sage-sonnet-5-6",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["builds/sonnet-5-6/tools/serve.py", "8167"],
+      "port": 8167
+    },
+    {
       "name": "sage-opus-5-5-v5",
       "runtimeExecutable": "python",
       "runtimeArgs": ["builds/opus-5-5-v5/tools/serve.py", "8165"],
