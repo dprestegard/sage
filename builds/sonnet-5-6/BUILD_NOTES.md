@@ -4,7 +4,7 @@
 - **Effort:** xhigh ("extra", the reasoning effort setting used for this build)
 - **Plan:** v6, `plans/plan-v6-one-bad-week.md` (written by this build from the user's interview)
 - **Started from:** a copy of `builds/sonnet-5-5` at commit `f40e932` (that folder last changed in `1c0653c`)
-- **Built:** 2026-12-26. Not yet played by a person.
+- **Built:** 2026-12-26. Played by the user the same day (see Play feedback).
 
 ## Run it
 ```powershell
@@ -29,6 +29,11 @@ The request was: build from the last Sonnet version because it still plays best,
 | Music, humor | Only on bosses and breaks; same farce, more of it |
 | Input, memory | Mouse and a few keys; nothing saved |
 | Last word | "Surprise me, but playable" |
+
+## Play feedback (2026-12-26)
+The user played it, found it hilarious and fun, and made it the recommended build on the landing page, with `sonnet-5-5` second.
+
+One complaint, not yet addressed: **outside the boss fights the aliens don't make much sense or do much.** Saucers and hoppers are bombers with a different flight path and reply.
 
 ## What is in it
 - A five-night week, Monday to Friday, with a boss each night.
@@ -100,10 +105,10 @@ A new bomber is always at least 27 s from its city. To retune, edit `DIFFS` in `
 A winning run is 11.8–17 minutes of play, before cards, decisions and picks. A player who does nothing loses on Monday at every difficulty (20 runs each). No run got stuck.
 
 ## Known issues and open questions
-- **Balance needs a human.** The scripted operator never misreads a tag, never hunts for a blip and never stops to laugh. A real player may find Regulation harder than the table suggests.
+- **Balance is tuned by script.** The scripted operator never misreads a tag, never hunts for a blip and never stops to laugh. A real player may find Regulation harder than the table suggests.
 - **A fast, accurate player may find DEFCON 1 too easy.** The sharp script never lost.
 - **Mother Hen (Wednesday) is the wall** for slow players on Regulation.
-- **Sound has not been listened to.** The numbers above only show it plays.
+- **The builder has not heard the sound.** The numbers above only show it plays.
 - **The 15–20 minute target is an estimate** from the script's play time plus reading.
 - The blip menu can cover another blip or a city. It never covers its own.
 
