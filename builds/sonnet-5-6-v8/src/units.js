@@ -495,7 +495,7 @@ export function canRedirect(g, f, t) {
   if (needsRocket(t)) return { ok: false, reason: 'ROCKET' };
   if (t.shield) return { ok: false, reason: 'SHIELD' };
   if (f.type === 'shortjet' && !inShortRange(g, t)) return { ok: false, reason: 'RANGE_JET' };
-  if (fighterOn(g, t.id)) return { ok: false, reason: 'SENT' };
+  if (f.targetId === t.id || jetsOn(g, t.id).length >= Math.min(3, t.hp)) return { ok: false, reason: 'SENT' };
   return { ok: true };
 }
 
@@ -656,8 +656,9 @@ function updateShrapnel(g, dt) {
 }
 
 // The big warhead: everything inside goes, friend or foe. Cities are spared.
-export function nuclearBlast(g, x, y, R = TUNE.nukeRadius) {
-  const victims = g.tracks.filter((t) => dist(t.x, t.y, x, y) <= R + t.size);
+// `spareUfo` is for blasts nobody aimed: only a deliberate shot provokes the visitor.
+export function nuclearBlast(g, x, y, R = TUNE.nukeRadius, spareUfo = false) {
+  const victims = g.tracks.filter((t) => dist(t.x, t.y, x, y) <= R + t.size && !(spareUfo && t.kind === 'ufo'));
   const enemies = victims.filter(isHostile).length;
   g.stats.nukes++;
   emit(g, 'nuke', { x, y, enemies, r: R });
@@ -699,6 +700,10 @@ function hitCity(g, t) {
   const city = targetOf(g, t);
   const abducted = t.kind === 'abductor';
   removeTrack(g, t);
+  // A boss that gets through was not shot down: see finish() in bosses.js.
+  const b = g.boss;
+  if (b && !b.done && (b.core === t.id || (b.id === 'geese' && t.boss === 'geese'
+    && !g.tracks.some((o) => o.boss === 'geese' && o.kind === 'bomber')))) b.escaped = true;
   if (idx === -2) {
     g.phase = 'lost';
     emit(g, 'hqHit', { x: HQ.x, y: HQ.y });

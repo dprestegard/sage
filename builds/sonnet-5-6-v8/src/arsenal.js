@@ -124,7 +124,7 @@ export function updateArsenal(g, dt, realDt) {
     b.t -= dt;
     if (b.t > 0) continue;
     g.blasts.splice(i, 1);
-    if (b.stray) nuclearBlast(g, b.x, b.y, 26);
+    if (b.stray) nuclearBlast(g, b.x, b.y, 26, true);
     else {
       // Aimed blasts spare the innocent.
       emit(g, 'nuke', { x: b.x, y: b.y, enemies: 1, r: 24, small: true });

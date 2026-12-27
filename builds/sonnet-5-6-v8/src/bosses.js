@@ -3,7 +3,7 @@
 // other side sends its own monsters; if so, somebody else does.
 
 import {
-  SCOPE, TAU, HQ, emit, spawnTrack, trackById, killTrack, plotCourse, rimPoint,
+  SCOPE, TAU, HQ, emit, spawnTrack, removeTrack, trackById, killTrack, plotCourse, rimPoint,
   baseSpeed, dist, aimAt, pushMissile, clampToScope, isHostile, hoverPoint,
 } from './units.js';
 
@@ -140,14 +140,15 @@ function disgorge(g, core) {
 function finish(g) {
   const b = g.boss;
   b.done = true;
-  // A boss swatted by the visitor's wake is nobody's trophy.
-  if (!b.swatted) {
+  // A boss swatted by the visitor's wake is nobody's trophy, nor is one that got through.
+  if (!b.swatted && !b.escaped) {
     g.stats.bosses++;
     g.score += 1500;
   }
   for (const d of b.drones) {
     const t = trackById(g, d.id);
-    if (t) killTrack(g, t, 'boss');
+    if (t && b.escaped) removeTrack(g, t);
+    else if (t) killTrack(g, t, 'boss');
   }
   if (b.id === 'geese') {
     for (const t of g.tracks) {
@@ -161,7 +162,7 @@ function finish(g) {
       aimAt(t, p.x, p.y);
     }
   }
-  emit(g, 'bossDown', { id: b.id, x: b.x, y: b.y, swatted: !!b.swatted });
+  emit(g, 'bossDown', { id: b.id, x: b.x, y: b.y, swatted: !!b.swatted, escaped: !!b.escaped });
 }
 
 export function updateBoss(g, dt) {

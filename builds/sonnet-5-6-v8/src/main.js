@@ -750,6 +750,7 @@ function handle(ev) {
       break;
 
     case 'bossDown':
+      if (ev.escaped) break;   // it reached its city: the news card says so
       audio.play('bossDown');
       nukeBloom(fx, ev.x, ev.y, 44, true);
       for (let i = 0; i < 6; i++) boom(fx, ev.x + (Math.random() - 0.5) * 70, ev.y + (Math.random() - 0.5) * 70, 12 + Math.random() * 14);
@@ -1155,11 +1156,16 @@ window.addEventListener('mousemove', (e) => {
   if (app.screen === 'play' && !app.paused && !app.card) app.hover = hitTest(app.g, app.mouse.x, app.mouse.y);
 });
 document.addEventListener('mouseleave', () => { app.mouse.x = app.mouse.y = -99; });
-window.addEventListener('mousedown', (e) => {
-  const first = audio.audioState() === 'none';
+// The context needs a moment before the first tune will sound. By then the same
+// click or key may have picked a side.
+function unlockAudio() {
+  const waking = audio.audioState() !== 'running';
   audio.unlock();
-  // the context needs a moment before the first tune will sound
-  if (first && app.screen === 'title') setTimeout(() => { if (app.screen === 'title') audio.play(SIDE.sounds.title, 5); }, 120);
+  if (waking) setTimeout(() => { if (app.screen === 'title') audio.play(SIDE.sounds.title, 5); }, 120);
+}
+
+window.addEventListener('mousedown', (e) => {
+  unlockAudio();
   if (e.button !== 0) return;
   pointer(e);
   click(app.mouse.x, app.mouse.y);
@@ -1247,7 +1253,7 @@ function key(k, shift = false) {
 
 window.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  audio.unlock();
+  unlockAudio();
   const k = e.key.toLowerCase();
   if (k === 'tab' || k === ' ') e.preventDefault();
   if (e.repeat) return;
