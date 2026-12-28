@@ -44,10 +44,22 @@
       "port": 8171
     },
     {
+      "name": "sage-sonnet-5-6-v9",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["builds/sonnet-5-6-v9/tools/serve.py", "8172"],
+      "port": 8172
+    },
+    {
       "name": "sage-opus-5-5-v5",
       "runtimeExecutable": "python",
       "runtimeArgs": ["builds/opus-5-5-v5/tools/serve.py", "8165"],
       "port": 8165
+    },
+    {
+      "name": "sage-intercept-3d",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8190", "--directory", "explorations/intercept-3d"],
+      "port": 8190
     }
   ]
 }
