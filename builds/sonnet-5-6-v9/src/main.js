@@ -420,7 +420,7 @@ function handle(ev) {
       break;
 
     case 'nuke': {
-      nukeBloom(fx, ev.x, ev.y, ev.r, !ev.small);
+      nukeBloom(fx, ev.x, ev.y, ev.r, !ev.small, true);
       audio.play('nuke', ev.small ? 0.3 : 0);
       if (ev.small) break;
       const word = text.nukeWords[ev.enemies >= 3 ? 0 : ev.enemies === 2 ? 1 : ev.enemies === 1 ? 2 : 3];
@@ -587,7 +587,7 @@ function handle(ev) {
       if (ev.id === 'doom') {
         flash(fx, 1.4, 0.95, WHITE);
         shake(fx, 2.2, 10);
-        nukeBloom(fx, SCOPE.cx, SCOPE.cy, 170, true);
+        nukeBloom(fx, SCOPE.cx, SCOPE.cy, 170, true, true);
       }
       audio.play(SIDE.sounds[ev.id]);
       break;
@@ -873,7 +873,12 @@ function step(dt) {
 
   // A full-screen film stops the war. A console film does not.
   films.update(dt, filmsBlocked());
-  if (films.full) return;
+  if (films.full) {
+    // Nor can anyone see the scope, so what is timed on it waits too.
+    if (app.banner) app.banner.until += dt;
+    app.mimicUntil += dt;
+    return;
+  }
 
   const g = app.g;
   if (app.tele.update(dt)) audio.play('tick', 0.09);

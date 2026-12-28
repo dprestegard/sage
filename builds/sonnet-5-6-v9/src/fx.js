@@ -30,14 +30,18 @@ export function boom(fx, x, y, size = 16, color = AMBER) {
   spray(fx, x, y, 14, 46, color);
 }
 
-export function nukeBloom(fx, x, y, radius, big = true) {
-  fx.booms.push({ x, y, size: radius, age: 0, nuke: true });
-  fx.scars.push({ x, y, r: radius, age: 0, hot: big });
-  flash(fx, big ? 0.14 : 0.22, big ? 0.95 : 0.3, big ? WHITE : AMBER);
-  shake(fx, big ? 0.9 : 0.3, big ? 7 : 3);
-  spray(fx, x, y, big ? 70 : 24, 90, AMBER, 0.7);
-  spray(fx, x, y, big ? 26 : 8, 130, WHITE, 0.35);
-  if (!big) return;
+// `big` is the size of the burst. `nuclear` adds what only a warhead leaves: the
+// violet air and the taller cloud, and on a big one the second flash, the shock
+// across the glass, the fallout and the trefoil.
+export function nukeBloom(fx, x, y, radius, big = true, nuclear = false) {
+  const warhead = big && nuclear;
+  fx.booms.push({ x, y, size: radius, age: 0, nuke: true, nuclear });
+  fx.scars.push({ x, y, r: radius, age: 0, hot: warhead });
+  flash(fx, warhead ? 0.14 : 0.22, warhead ? 0.95 : big ? 0.6 : 0.3, warhead ? WHITE : AMBER);
+  shake(fx, warhead ? 0.9 : big ? 0.6 : 0.3, warhead ? 7 : big ? 5 : 3);
+  spray(fx, x, y, warhead ? 70 : big ? 60 : 24, 90, AMBER, 0.7);
+  spray(fx, x, y, warhead ? 26 : big ? 20 : 8, 130, WHITE, 0.35);
+  if (!warhead) return;
   // It flashes twice.
   fx.again = 0.24;
   fx.tear = Math.max(fx.tear, 0.3);
@@ -95,7 +99,7 @@ export function updateFx(fx, dt) {
     for (const o of list) o.age += dt;
     return list.filter((o) => o.age < (typeof max === 'function' ? max(o) : max));
   };
-  fx.booms = age(fx.booms, (b) => (b.nuke ? 2.4 : 0.8));
+  fx.booms = age(fx.booms, (b) => (b.nuclear ? 2.4 : b.nuke ? 1.6 : 0.8));
   fx.shocks = age(fx.shocks, SHOCK_LIFE);
   fx.fallout = age(fx.fallout, (p) => p.life);
   for (const p of fx.fallout) {
@@ -162,9 +166,9 @@ export function drawBooms(fx) {
   }
   for (const b of fx.booms) {
     if (b.nuke) {
-      const u = b.age / 2.4;
-      // the air glows violet for a moment
-      if (b.age < 0.55) disc(b.x, b.y, b.size * (1.2 + b.age), PINK, 0.55 * (1 - b.age / 0.55));
+      const u = b.age / (b.nuclear ? 2.4 : 1.6);
+      // the air round a warhead glows violet for a moment
+      if (b.nuclear && b.age < 0.55) disc(b.x, b.y, b.size * (1.2 + b.age), PINK, 0.55 * (1 - b.age / 0.55));
       const grow = Math.min(1, b.age / 0.22);
       const r = b.size * grow;
       const fade = Math.max(0, 1 - u);
@@ -177,9 +181,9 @@ export function drawBooms(fx) {
       arc(b.x, b.y, out, AMBER, 0, Math.PI * 2, u > 0.5 ? 3 : 0);
       arc(b.x, b.y, out - 1, RED, 0, Math.PI * 2, u > 0.35 ? 3 : 0);
       // a little mushroom rising from ground zero
-      const k = b.size / 19;
-      const rise = Math.min(1, b.age / 1.3) * 26 * k;
-      if (b.age > 0.2 && b.age < 2.1) {
+      const k = b.size / (b.nuclear ? 19 : 24);
+      const rise = Math.min(1, b.age / (b.nuclear ? 1.3 : 0.9)) * (b.nuclear ? 26 : 18) * k;
+      if (b.age > 0.2 && b.age < (b.nuclear ? 2.1 : 1.4)) {
         const cx = b.x;
         const cy = b.y - rise;
         rect(cx - 3 * k, cy + 6 * k, 6 * k, rise, AMBER);
