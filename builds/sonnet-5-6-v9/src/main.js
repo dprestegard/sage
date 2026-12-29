@@ -39,7 +39,13 @@ const present = createPresenter(canvas);
 const ARM_SECONDS = 4;
 
 // The gun cameras: what gets replayed on the console, and what takes the screen.
+// The player's choice outlasts a reload. Storage can be refused; films stay on.
+const FILMS_KEY = 'sage.guncamera';
+const filmsSaved = () => {
+  try { return localStorage.getItem(FILMS_KEY) !== 'off'; } catch { return true; }
+};
 const films = createDirector({
+  on: filmsSaved(),
   side: () => SIDE.id,
   bossName: (id) => BOSSES[id].name,
   sound: (name) => audio.play(name),
@@ -49,6 +55,13 @@ const filmsBlocked = () => {
   const g = app.g;
   return !g || !!g.call || tubesDead(g) || !!(g.gag && g.gag.type === 'abduct' && g.gag.item === 'news');
 };
+
+function toggleFilms() {
+  const on = films.toggle();
+  try { localStorage.setItem(FILMS_KEY, on ? 'on' : 'off'); } catch { /* this visit only */ }
+  note(on ? 'GUN CAMERA FILMS: ON' : 'GUN CAMERA FILMS: OFF');
+  audio.play('click');
+}
 
 // ---------------------------------------------------------------- state
 
@@ -1149,7 +1162,8 @@ function click(x, y) {
     const i = rectAt(pauseButtons, x, y);
     if (i === 0) togglePause();
     else if (i === 1) audio.toggleMute();
-    else if (i === 2) {
+    else if (i === 2) toggleFilms();
+    else if (i === 3) {
       if (app.confirmQuit) toTitle();
       else app.confirmQuit = true;
     }
@@ -1247,9 +1261,7 @@ function key(k, shift = false) {
     return go;
   }
   if (k === 'f') {
-    const on = films.toggle();
-    note(on ? 'GUN CAMERA FILMS: ON' : 'GUN CAMERA FILMS: OFF');
-    audio.play('click');
+    toggleFilms();
     return true;
   }
   if (films.full && !app.paused && k !== 'p') {

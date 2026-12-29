@@ -283,25 +283,26 @@ export const pauseButtons = [
   { x: 224, y: 232, w: 192, h: 26 },
   { x: 224, y: 264, w: 192, h: 26 },
   { x: 224, y: 296, w: 192, h: 26 },
+  { x: 224, y: 328, w: 192, h: 26 },
 ];
 
 export function drawPause(muted, mouse, confirmQuit, filmsOn) {
   shade();
-  rect(130, 60, 380, 280, CRIMSON);
-  frame(130, 60, 380, 280, AMBER);
+  rect(130, 60, 380, 308, CRIMSON);
+  frame(130, 60, 380, 308, AMBER);
   headlineC('PAUSED', W / 2, 72, AMBER, 4);
   SIDE.text.pauseRows.forEach(([k, v], i) => {
     drawText(k, 154, 110 + i * 14, CREAM);
     drawText(v, 278, 110 + i * 14, TAN);
   });
   drawText('F', 154, 110 + SIDE.text.pauseRows.length * 14, CREAM);
-  drawText('GUN CAMERA FILMS: ' + (filmsOn ? 'ON' : 'OFF'), 278, 110 + SIDE.text.pauseRows.length * 14, TAN);
+  drawText('GUN CAMERA FILMS', 278, 110 + SIDE.text.pauseRows.length * 14, TAN);
   const [back, sure] = SIDE.text.pauseButtons;
-  const labels = [back, muted ? 'SOUND: OFF' : 'SOUND: ON', confirmQuit ? sure : 'QUIT TO TITLE'];
+  const labels = [back, muted ? 'SOUND: OFF' : 'SOUND: ON', filmsOn ? 'FILMS: ON' : 'FILMS: OFF', confirmQuit ? sure : 'QUIT TO TITLE'];
   pauseButtons.forEach((r, i) => {
     const hot = inside(r, mouse.x, mouse.y);
-    button(r, hot, i === 2 ? RED : AMBER);
-    drawTextC(labels[i], r.x + r.w / 2, r.y + 10, hot ? CRIMSON : i === 2 ? RED : AMBER);
+    button(r, hot, i === 3 ? RED : AMBER);
+    drawTextC(labels[i], r.x + r.w / 2, r.y + 10, hot ? CRIMSON : i === 3 ? RED : AMBER);
   });
 }
 

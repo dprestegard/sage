@@ -25,7 +25,7 @@ Then open http://localhost:8172. `?side=usa` or `?side=ussr` skips the launch sc
 | Ordnance report (X-ray) | A boss or the UFO is brought down | Full screen | 7.4 s | Paused |
 | Doomsday Charge / Tsar Bomba | The big button | Full screen | 8.6 s | Paused |
 
-- **Click** a console film to stop it. **Click, Space, Enter or Escape** skips a full-screen one (not in its first 0.6 s). **F** turns all films off and on.
+- **Click** a console film to stop it. **Click, Space, Enter or Escape** skips a full-screen one (not in its first 0.6 s). Films are on by default. **F**, or the **FILMS** button on the pause screen, turns them all off and on, and the choice is remembered in the browser.
 - A console film rests 4.5 s before the next one, and a mushroom cloud rests 14 s before the next mushroom cloud.
 - No film while the telephone rings, while the teletype is stolen or while every tube is out. Airliners, geese, chaff and your own lost jets are never filmed. A boss that got through or that the UFO swatted gets none.
 - The jet and missile shown are the ones that did it, at true relative size.
@@ -43,7 +43,7 @@ On film: double flash, boiling fireball, violet glow, condensation ring, a shock
 | `src/film/models/` | 52 models: jets, missiles, targets, bosses |
 | `tools/films.mjs`, `tools/png.mjs` | Recognition charts, film strips and timing without a browser |
 
-The changes to the v8 files are hooks: `main.js` (hands events to the director, draws and skips films), `render.js` (the wider palette), `units.js` (events now say who fired; no rule change), `fx.js` and `scope.js` (the spicier blast), `screens.js` (the F line on the pause screen), `audio.js` (eight sounds) and `sides/usa.js`, `ussr.js` (the Geiger line).
+The changes to the v8 files are hooks: `main.js` (hands events to the director, draws and skips films), `render.js` (the wider palette), `units.js` (events now say who fired; no rule change), `fx.js` and `scope.js` (the spicier blast), `screens.js` (the F line and FILMS button on the pause screen), `audio.js` (eight sounds) and `sides/usa.js`, `ussr.js` (the Geiger line).
 
 ## Carried over unchanged from v8
 The two sides, the week and the rules are v8's; its [build notes](../sonnet-5-6-v8/BUILD_NOTES.md) cover them. The reference tables are repeated here.

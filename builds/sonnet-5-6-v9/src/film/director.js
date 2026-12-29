@@ -50,10 +50,10 @@ export function weaponSpec(side, by, how = {}) {
   return { weapon: samKey(side, by, how.herc) };
 }
 
-export function createDirector({ side, bossName, sound = () => {} }) {
+export function createDirector({ side, bossName, sound = () => {}, on = true }) {
   let seed = 1;
   const d = {
-    on: true,
+    on,
     monitor: null,               // {film, t}
     full: null,                  // {film, t}
     waiting: [],                 // full-screen films not yet started
